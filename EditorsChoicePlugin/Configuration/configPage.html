@@ -357,6 +357,14 @@
                         <div class="fieldDescription">Changes the banner layout to a hero-style display. Recommended banner height: Large or higher.</div>
                     </div>
 
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input is="emby-checkbox" type="checkbox" id="UsePosterDesign" name="UsePosterDesign" />
+                            <span class="checkboxLabel">Use poster design (Hero Style)</span>
+                        </label>
+                        <div class="fieldDescription">Adds the poster, detail pills (rating, year, runtime or episodes) and slide dots to the hero banner. Only applies when the hero style is on. Design by NekoShinobi.</div>
+                    </div>
+
                     <div id="HeroBackdropPosition-container" class="selectContainer">
                         <label class="selectLabel" for="HeroBackdropPositionSelect">Image Position (Hero Style):</label>
                         <select is="emby-select" id="HeroBackdropPositionSelect" name="HeroBackdropPositionSelect" class="emby-select-withcolor emby-select">
@@ -458,6 +466,7 @@
                         $("#TransitionEffectSelect").val(config.TransitionEffect);
                         $("#HeroBackdropPositionSelect").val(config.HeroBackdropPosition);
                         $("#UseHeroLayout").first().prop('checked', config.UseHeroLayout);
+                        $("#UsePosterDesign").first().prop('checked', config.UsePosterDesign);
 
                         $('#ShowPlayed').first().prop('checked', config.ShowPlayed);
                         $("#Heading").val(config.Heading);
@@ -602,6 +611,7 @@
                         config.ShowPlayed = $('#ShowPlayed').first().is(':checked');
                         config.HideOnTvLayout = $('#HideOnTvLayout').first().is(':checked');
                         config.UseHeroLayout = $('#UseHeroLayout').first().is(':checked');
+                        config.UsePosterDesign = $('#UsePosterDesign').first().is(':checked');
                         config.TransitionEffect = $("#TransitionEffectSelect").val();
                         config.HeroBackdropPosition = $("#HeroBackdropPositionSelect").val();
 

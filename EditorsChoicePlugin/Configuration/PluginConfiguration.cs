@@ -53,6 +53,8 @@ public class PluginConfiguration : BasePluginConfiguration
 
     public bool UseHeroLayout { get; set; } = false;
 
+    public bool UsePosterDesign { get; set; } = false;
+
     public string TransitionEffect { get; set; } = "loop";
 
     public string HeroBackdropPosition { get; set; } = "center";

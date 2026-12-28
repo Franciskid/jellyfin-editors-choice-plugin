@@ -366,6 +366,7 @@ public class EditorsChoiceActivityController : ControllerBase
             // Build response
             response = new Dictionary<string, object>();
             items = new List<object>();
+            bool usePosterDesign = _config.UseHeroLayout && _config.UsePosterDesign;
 
             foreach (BaseItem i in result)
             {
@@ -383,6 +384,8 @@ public class EditorsChoiceActivityController : ControllerBase
 
                 AddImageTag(itemObject, "backdropTag", item, ImageType.Backdrop);
                 AddImageTag(itemObject, "logoTag", item, ImageType.Logo);
+
+                if (usePosterDesign) AddPosterDesignFields(itemObject, item, activeUser);
 
                 if (_config.ShowDescription)
                 {
@@ -407,6 +410,7 @@ public class EditorsChoiceActivityController : ControllerBase
             response.Add("reduceImageSizes", _config.ReduceImageSize);
             response.Add("bannerHeight", _config.BannerHeight);
             response.Add("useHeroLayout", _config.UseHeroLayout);
+            response.Add("usePosterDesign", usePosterDesign);
             response.Add("transitionEffect", _config.TransitionEffect);
             response.Add("showPlayButton", _config.ShowPlayButton);
             response.Add("showNavigationArrows", _config.ShowNavigationArrows);
@@ -428,6 +432,23 @@ public class EditorsChoiceActivityController : ControllerBase
             return StatusCode(StatusCodes.Status500InternalServerError);
         }
 
+    }
+
+    private void AddPosterDesignFields(Dictionary<string, object> itemObject, BaseItem item, Jellyfin.Database.Implementations.Entities.User activeUser)
+    {
+        BaseItemKind kind = item.GetBaseItemKind();
+        itemObject.Add("itemType", kind.ToString());
+        AddImageTag(itemObject, "posterTag", item, ImageType.Primary);
+
+        if (item.ProductionYear.HasValue) itemObject.Add("year", item.ProductionYear.Value);
+        if (kind == BaseItemKind.Movie && item.RunTimeTicks.HasValue)
+        {
+            itemObject.Add("runtimeMinutes", (int)Math.Round(TimeSpan.FromTicks(item.RunTimeTicks.Value).TotalMinutes));
+        }
+        if (item is Folder series && kind == BaseItemKind.Series)
+        {
+            itemObject.Add("episodeCount", series.GetRecursiveChildCount(activeUser));
+        }
     }
 
     private void AddImageTag(Dictionary<string, object> itemObject, string key, BaseItem item, ImageType imageType)

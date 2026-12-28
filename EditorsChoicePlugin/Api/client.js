@@ -275,6 +275,164 @@ const container = `
     justify-content: center;
     background: none !important;
   }
+
+  /* ===== Poster design (optional, hero mode only) =====
+     Adapted from NekoShinobi's fork: https://github.com/NekoShinobi/jellyfin-editors-choice-plugin */
+  .editorsChoiceHeroMode .editorsChoiceContainer.editorsChoicePosterDesign .splide.cardScalable { margin-bottom: 0; }
+
+  .editorsChoiceHeroMode .editorsChoicePosterDesign .editorsChoiceItemBanner .editorsChoiceContent {
+    padding: 120px max(env(safe-area-inset-right), 3.3%) 30px max(env(safe-area-inset-left), 3.3%);
+    display: grid;
+    grid-template-columns: minmax(0, 650px);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+    justify-content: start;
+    column-gap: clamp(1.1rem, 2.5vw, 2.5rem);
+  }
+
+  .editorsChoiceHeroMode .editorsChoicePosterDesign .editorsChoiceItemBanner .editorsChoiceContent--withPoster {
+    grid-template-columns: auto minmax(0, 650px);
+  }
+
+  .editorsChoicePosterDesign .editorsChoiceItemPoster {
+    display: block;
+    height: min(80%, 36vw, 37.5rem);
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 0.45rem;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 1.1rem 2.8rem rgba(4, 9, 15, 0.42);
+  }
+
+  .editorsChoicePosterDesign .editorsChoiceInfo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 80%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .editorsChoicePosterDesign .editorsChoiceInfo--withAction { padding-bottom: 3.25rem; }
+
+  .editorsChoicePosterDesign .editorsChoiceItemLogo {
+    width: min(300px, 100%);
+    height: 5rem;
+    max-height: none;
+    flex: none;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  .editorsChoicePosterDesign .editorsChoiceItemTitle { flex: none; margin: 0; }
+
+  .editorsChoicePosterDesign .editorsChoiceItemMetadata {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.7em;
+    font-size: 0.82em;
+    font-weight: 600;
+  }
+
+  .editorsChoicePosterDesign .editorsChoiceMetadataItem {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.55rem;
+    padding: 0.14rem 0.6rem;
+    box-sizing: border-box;
+    white-space: nowrap;
+    line-height: 1;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: rgba(18, 23, 31, 0.46);
+  }
+
+  .editorsChoicePosterDesign .editorsChoiceMediaType { background: rgba(255, 255, 255, 0.17); }
+  .editorsChoicePosterDesign .editorsChoiceMetadataItem .starIcon { color: inherit; font-size: 1.1em; margin-right: 0.25em; }
+
+  .editorsChoicePosterDesign .editorsChoiceItemOverview {
+    width: 100%;
+    margin: 0.75em 0 0;
+    line-height: 1.45;
+  }
+
+  .editorsChoiceHeroMode .editorsChoicePosterDesign .editorsChoiceItemButton {
+    position: absolute;
+    left: 0;
+    bottom: 0 !important;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.8em 1.1em;
+    border-radius: 0.6rem;
+    color: #fff;
+    background: rgba(28, 30, 34, 0.82);
+  }
+
+  .editorsChoiceHeroMode .editorsChoicePosterDesign .editorsChoiceItemBanner:hover .editorsChoiceItemButton,
+  .editorsChoiceHeroMode .editorsChoicePosterDesign .editorsChoiceItemBanner:focus .editorsChoiceItemButton {
+    background: rgba(62, 66, 74, 0.92);
+  }
+
+  .editorsChoicePosterDesign .editorsChoicePlayIcon { font-size: 1.25em; }
+
+  .editorsChoicePosterDesign .splide__pagination {
+    z-index: 4;
+    bottom: 1.1rem;
+    left: 50%;
+    right: auto;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    min-height: 1.75rem;
+    padding: 0.35rem 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    background: rgba(16, 18, 22, 0.42);
+    transform: translateX(-50%);
+    pointer-events: auto;
+  }
+
+  .editorsChoicePosterDesign .splide__pagination li { display: flex; }
+
+  .editorsChoicePosterDesign .splide__pagination__page {
+    width: 0.45rem;
+    height: 0.45rem;
+    margin: 0;
+    padding: 0.3rem;
+    box-sizing: content-box;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.55);
+    background-clip: content-box;
+    opacity: 1;
+    cursor: pointer;
+    transition: width 180ms ease, background-color 180ms ease;
+  }
+
+  .editorsChoicePosterDesign .splide__pagination__page.is-active {
+    width: 1.6rem;
+    background: rgba(255, 255, 255, 0.96);
+    transform: none;
+  }
+
+  /* The remote already moves between slides, so keep it from stopping on every dot. */
+  .layout-tv .editorsChoicePosterDesign .splide__pagination { display: none; }
+
+  @media screen and (max-width: 500px) {
+    .editorsChoiceHeroMode .editorsChoicePosterDesign .editorsChoiceItemBanner .editorsChoiceContent {
+      padding-left: 20px;
+      padding-right: 20px;
+      column-gap: 0.85rem;
+    }
+
+    .editorsChoicePosterDesign .editorsChoiceItemPoster { height: min(65%, 40.5vw, 12rem); }
+    .editorsChoicePosterDesign .editorsChoiceItemLogo { height: 3.75rem; }
+
+    .editorsChoicePosterDesign .splide__pagination { gap: 0; }
+    .editorsChoicePosterDesign .splide__pagination__page { width: 0.35rem; height: 0.35rem; padding: 0.2rem; }
+    .editorsChoicePosterDesign .splide__pagination__page.is-active { width: 1rem; }
+  }
 </style>
 `;
 
@@ -309,6 +467,61 @@ function getLocalizedString(key) {
             zh: "观看",
             ja: "見る",
             ru: "Смотреть",
+        },
+        watchNow: {
+            en: "Watch Now",
+            fr: "Regarder",
+            es: "Ver",
+            de: "Ansehen",
+            it: "Guarda",
+            pt: "Assistir",
+            zh: "观看",
+            ja: "見る",
+            ru: "Смотреть",
+        },
+        movie: {
+            en: "Movie",
+            fr: "Film",
+            es: "Película",
+            de: "Film",
+            it: "Film",
+            pt: "Filme",
+            zh: "电影",
+            ja: "映画",
+            ru: "Фильм",
+        },
+        series: {
+            en: "Series",
+            fr: "Série",
+            es: "Serie",
+            de: "Serie",
+            it: "Serie",
+            pt: "Série",
+            zh: "剧集",
+            ja: "シリーズ",
+            ru: "Сериал",
+        },
+        episode: {
+            en: "episode",
+            fr: "épisode",
+            es: "episodio",
+            de: "Folge",
+            it: "episodio",
+            pt: "episódio",
+            zh: "集",
+            ja: "話",
+            ru: "эпизод",
+        },
+        episodes: {
+            en: "episodes",
+            fr: "épisodes",
+            es: "episodios",
+            de: "Folgen",
+            it: "episodi",
+            pt: "episódios",
+            zh: "集",
+            ja: "話",
+            ru: "эпизодов",
         },
     };
 
@@ -429,6 +642,7 @@ function createImageLoader(splide) {
         return Promise.all([
             show("data-editorschoice-backdrop", (element, url) => { element.style.backgroundImage = `url('${url}')`; }),
             show("data-editorschoice-logo", (element, url) => { element.src = url; }),
+            show("data-editorschoice-poster", (element, url) => { element.src = url; }),
         ]);
     }
 
@@ -537,6 +751,69 @@ function renderNormalSlide(item, data, baseUrl) {
               </a>`;
 }
 
+/* ===== Poster design, adapted from NekoShinobi's fork ===== */
+function escapeHtml(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+function formatRuntime(totalMinutes) {
+    const hours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
+    return [hours && `${hours}h`, minutes && `${minutes}m`].filter(Boolean).join(" ");
+}
+
+function buildMetadata(item) {
+    const pills = [];
+    const add = (content, className = "") => pills.push(`<span class="editorsChoiceMetadataItem ${className}">${content}</span>`);
+
+    if (item.itemType === "Movie") add(getLocalizedString("movie"), "editorsChoiceMediaType");
+    if (item.itemType === "Series") add(getLocalizedString("series"), "editorsChoiceMediaType");
+    if (item.community_rating) add(`<span class="material-icons starIcon star" aria-hidden="true"></span>${Number(item.community_rating.toFixed(1))}`);
+    if (item.year) add(item.year);
+    if (item.runtimeMinutes) add(formatRuntime(item.runtimeMinutes));
+    if (item.episodeCount) add(`${item.episodeCount} ${getLocalizedString(item.episodeCount === 1 ? "episode" : "episodes")}`);
+    if (item.official_rating) add(escapeHtml(item.official_rating));
+
+    return pills.length ? `<div class="editorsChoiceItemMetadata">${pills.join("")}</div>` : "";
+}
+
+function renderPosterSlide(item, data, baseUrl) {
+    const safeItem = { ...item, name: escapeHtml(item.name), overview: escapeHtml(item.overview) };
+    const posterUrl = item.posterTag
+        && buildImageUrl(item, "Primary", item.posterTag, data.reduceImageSizes ? "maxHeight=600&quality=90" : "");
+    const poster = posterUrl
+        ? `<img class="editorsChoiceItemPoster" data-editorschoice-poster="${posterUrl}" alt=""/>`
+        : "";
+    const button = data.showPlayButton
+        ? `<button is="emby-button" class="editorsChoiceItemButton raised emby-button">
+             <span class="material-icons editorsChoicePlayIcon play_arrow" aria-hidden="true"></span>
+             <span>${escapeHtml(data.playButtonText || getLocalizedString("watchNow"))}</span>
+           </button>`
+        : "";
+    const positionClass = { center: "editorsChoiceBackdropCenter", top: "editorsChoiceBackdropTop", bottom: "editorsChoiceBackdropBottom" }[data.heroBackdropPosition] || "";
+
+    return `
+  <a href="${baseUrl}#/details?id=${item.id}"
+     onclick="Emby.Page.showItem('${item.id}'); return false;"
+     class="editorsChoiceItemBanner splide__slide">
+    <div class="editorsChoiceBackdrop ${positionClass}" ${buildBackdropAttribute(item, data.reduceImageSizes)}></div>
+    <div class="editorsChoiceContent ${poster && "editorsChoiceContent--withPoster"}">
+      ${poster}
+      <div class="editorsChoiceInfo ${button && "editorsChoiceInfo--withAction"}">
+        ${buildLogoOrTitle(safeItem, data.reduceImageSizes)}
+        ${buildMetadata(item)}
+        ${buildOverview(safeItem)}
+        ${button}
+      </div>
+    </div>
+  </a>`;
+}
+
 /* ===== Main setup ===== */
 async function fetchFavourites() {
     const response = await ApiClient.fetch({ url: ApiClient.getUrl("/EditorsChoice/favourites"), type: "GET" });
@@ -598,6 +875,7 @@ function setup() {
 
                 containerElem.id = containerId;
                 containerElem.classList.add(`editorsChoiceHeight-${data.bannerHeight}`);
+                containerElem.classList.toggle("editorsChoicePosterDesign", !!data.usePosterDesign);
                 elem.prepend(content);
 
                 // TV focus workaround
@@ -620,10 +898,12 @@ function setup() {
                 const baseUrl = getBaseUrl();
                 const list = containerElem.querySelector(".editorsChoiceItemsContainer");
 
+                const renderSlide = data.usePosterDesign ? renderPosterSlide
+                    : data.useHeroLayout ? renderHeroSlide
+                    : renderNormalSlide;
+
                 for (const item of favourites) {
-                    const html = data.useHeroLayout
-                        ? renderHeroSlide(item, data, baseUrl)
-                        : renderNormalSlide(item, data, baseUrl);
+                    const html = renderSlide(item, data, baseUrl);
 
                     list.insertAdjacentHTML("beforeend", html);
                 }
@@ -640,10 +920,10 @@ function setup() {
                     autoplay: !!data.autoplay,
                     rewind: true,
                     interval: data.autoplayInterval,
-                    pagination: false,
+                    pagination: !!data.usePosterDesign,
                     arrows: !!data.showNavigationArrows,
                     keyboard: true,
-                    height: `${data.bannerHeight + (data.useHeroLayout ? 180 : 0)}px`, // Add 80px to the banner image height in hero mode to compensate for navbar overlay
+                    height: `${data.bannerHeight + (data.usePosterDesign ? 120 : data.useHeroLayout ? 180 : 0)}px`, // Add 80px to the banner image height in hero mode to compensate for navbar overlay
                 });
                 splide.mount();
 
