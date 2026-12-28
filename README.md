@@ -1,3 +1,11 @@
+## About this fork
+A fork of [lachlandcp/jellyfin-editors-choice-plugin](https://github.com/lachlandcp/jellyfin-editors-choice-plugin) with two changes:
+
+- The banner loads much faster. The visible slide comes first, the others load as you get near them, and "Reduce image sizes" now really makes images smaller. Also proposed upstream in [#105](https://github.com/lachlandcp/jellyfin-editors-choice-plugin/pull/105).
+- An optional poster design for hero mode, with the poster, detail pills and slide dots. It's off by default: turn on "Use poster design" in the plugin settings, along with the hero style. The design and much of its code come from [NekoShinobi's fork](https://github.com/NekoShinobi/jellyfin-editors-choice-plugin), which has many more options if you want them.
+
+Needs Jellyfin 12.1 or later. It has the same plugin ID as the original, so use only one of the two repositories.
+
 ## About
 Editor's Choice is a plugin for the Jellyfin web UI that adds a full-width slider to the main page to feature selected content, similar to the main Netflix home page.
 
@@ -18,7 +26,7 @@ There are four ways to install this plugin.
 
 The first step is to install this plugin by adding the repository:
 
-1. Add `https://github.com/lachlandcp/jellyfin-editors-choice-plugin/raw/main/manifest.json` as a Jellyfin plugin repository
+1. Add `https://raw.githubusercontent.com/Franciskid/jellyfin-editors-choice-plugin/main/manifest.json` as a Jellyfin plugin repository
 2. Install **Editor's Choice** from the repository
 
 By default, Editor's Choice automatically uses the first available frontend injection method in this order:

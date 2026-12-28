@@ -9,6 +9,14 @@
         "imageUrl": "https://raw.githubusercontent.com/lachlandcp/jellyfin-editors-choice-plugin/main/logo.png",
         "versions": [
             {
+                "version": "1.7.0.0",
+                "changelog": "Banner images load in order and are much smaller with Reduce image sizes on. Adds an optional poster design for hero mode, based on NekoShinobi's fork.",
+                "targetAbi": "12.1.0.0",
+                "sourceUrl": "https://github.com/Franciskid/jellyfin-editors-choice-plugin/releases/download/1.7.0/EditorsChoicePlugin-v1.7.0.zip",
+                "checksum": "41f2924a136e5f176c795939891564d5",
+                "timestamp": "2026-12-28 12:54:03"
+            },
+            {
                 "version": "1.6.2.0",
                 "changelog": "Fix incorrect offset on initiail slide, and versioning issue.",
                 "targetAbi": "12.1.0.0",
