@@ -1,23 +1,43 @@
+# Editor's Choice for Jellyfin: Netflix-style featured home banner slider
+
+This repository is a maintained fork of
+[lachlandcp/jellyfin-editors-choice-plugin](https://github.com/lachlandcp/jellyfin-editors-choice-plugin)
+for Jellyfin 12.1+ that adds a full-width Netflix-style featured banner slider to the Jellyfin Web
+home screen, with faster ordered image loading and an optional poster layout for hero mode.
+
+`Jellyfin 12.1+` · `.NET 10` · `Jellyfin Web` · `File Transformation & JS Injector` · `optional hero poster mode`
+
 ## About this fork
-A fork of [lachlandcp/jellyfin-editors-choice-plugin](https://github.com/lachlandcp/jellyfin-editors-choice-plugin) with two changes:
 
-- The banner loads much faster. The visible slide comes first, the others load as you get near them, and "Reduce image sizes" now really makes images smaller. Also proposed upstream in [#105](https://github.com/lachlandcp/jellyfin-editors-choice-plugin/pull/105).
-- An optional poster design for hero mode, with the poster, detail pills and slide dots. It's off by default: turn on "Use poster design" in the plugin settings, along with the hero style. The design and much of its code come from [NekoShinobi's fork](https://github.com/NekoShinobi/jellyfin-editors-choice-plugin), which has many more options if you want them.
+Two changes separate this fork from upstream:
 
-Needs Jellyfin 12.1 or later. It has the same plugin ID as the original, so use only one of the two repositories.
+- The banner loads the visible slide first and fetches other slides only as you approach them, while
+  **Reduce image sizes** requests smaller image dimensions and lets browsers cache the client script
+  (also proposed upstream in [#105](https://github.com/lachlandcp/jellyfin-editors-choice-plugin/pull/105)).
+- Hero mode includes an optional poster layout with a poster card, detail pills, and slide dots.
+  Turn on **Use poster design** alongside the hero style in the plugin settings to use it. The
+  design and much of its code come from
+  [NekoShinobi's fork](https://github.com/NekoShinobi/jellyfin-editors-choice-plugin), which has
+  more styling options if you want them.
+
+This fork requires Jellyfin 12.1 or later. Because it shares the same plugin ID as the original, add
+only one of the two repositories in Jellyfin.
 
 ## About
-Editor's Choice is a plugin for the Jellyfin web UI that adds a full-width slider to the main page to feature selected content, similar to the main Netflix home page.
 
-The featured content list is drawn from a specified user's favourited items, or a totally random selection of shows and films. The selection can also be filtered by minimum community or critic rating.
+Editor's Choice is a plugin for the Jellyfin Web UI that adds a full-width slider to the home page
+to feature selected content, similar to the Netflix home screen.
+
+The plugin draws featured content from a specified user's favourited items, new releases, or a
+random selection of shows and films, optionally filtered by minimum community or critic rating.
 
 **Default mode**
 
-![Screenshot of Jellyfin with Editor's Choice banner slider](https://github.com/lachlandcp/jellyfin-editors-choice-plugin/blob/main/example.png?raw=true)
+![Jellyfin Editor's Choice default featured banner slider on the home screen](example.png)
 
 **Hero mode**
 
-![Screenshot of Jellyfin with Editor's Choice in hero mode](https://github.com/lachlandcp/jellyfin-editors-choice-plugin/blob/main/example-hero.png?raw=true)
+![Jellyfin Editor's Choice hero mode featured banner on the home screen](example-hero.png)
 
 Note that the plugin only works for the web UI (and therefore also the mobile app), but does not and can not work for the Android TV app or other apps due to limitations of those platforms.
 
@@ -70,3 +90,14 @@ If you manually insert the script tag, you will have to manually insert it on ev
 4. In Jellyfin's program files, open `jellyfin-web/index.html`.
 5. Before the `</body>` tag, insert the following: `<script plugin="EditorsChoice" defer="defer" src="/editorschoice/script"></script>`. If you have a base path set, change `src="/editorschoice/script"` to `src="/YOUR_BASE_PATH/editorschoice/script"`.
 6. Clear your site cookies / local storage to get rid of the cached index file and receive a new one from the server.
+
+## Other Jellyfin plugins
+
+- [ShareLinks for Jellyfin](https://github.com/Franciskid/jellyfin-plugin-sharelinks): temporary expiring guest share links and SyncPlay watch parties for any item in your Jellyfin library, with server-enforced confinement.
+- [AI Search for Jellyfin](https://github.com/Franciskid/jellyfin-plugin-ai-search): natural-language and semantic library search with a local vector index for Ollama and OpenAI-compatible APIs.
+- [Keycloak Sync for Jellyfin](https://github.com/Franciskid/jellyfin-plugin-keycloak-sync): Keycloak sign-in for TV, mobile, desktop, and web clients without LDAP, with Keycloak-to-Jellyfin and Seerr sync.
+
+## License
+
+Originally created by [lachlandcp](https://github.com/lachlandcp/jellyfin-editors-choice-plugin),
+with fork changes by [Franciskid](https://github.com/Franciskid). Licensed under the [MIT License](LICENSE).
